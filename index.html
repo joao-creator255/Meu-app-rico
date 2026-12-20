@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080638">
+  <meta name="description" content="Acompanhe seus investimentos, rentabilidade, proventos e metas em um só lugar.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>InvestControl</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>Invest<span>Control</span></strong><small>PERSONAL FINANCE</small></div></div>
+      <div class="side-label">MENU PRINCIPAL</div>
+      <nav id="navigation">
+        <button class="nav-btn active" data-page="dashboard">▦ <span>Visão geral</span></button>
+        <button class="nav-btn" data-page="portfolio">◈ <span>Carteira</span></button>
+        <button class="nav-btn" data-page="dividends">◇ <span>Dividendos</span></button>
+        <button class="nav-btn" data-page="goals">◎ <span>Metas</span></button>
+        <details class="nav-more"><summary>••• <span>Mais opções</span></summary><div class="nav-submenu"><button class="nav-btn" data-page="simulator">⌁ <span>Simulador</span></button><button class="nav-btn" data-page="history">↗ <span>Movimentações</span></button></div></details>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Dados salvos neste dispositivo</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="page-eyebrow">PAINEL FINANCEIRO</div><h1 id="page-title">Visão geral</h1></div>
+        <div class="top-actions"><span class="today" id="today"></span><button class="secondary-btn" id="refresh-quotes" type="button">↻ Atualizar cotações</button><button class="icon-btn" id="install-app" type="button" title="Instalar aplicativo" hidden>↓</button><button class="icon-btn" id="backup-btn" title="Exportar backup" aria-label="Exportar backup">⇩</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <article class="performance-panel">
+          <div class="performance-top">
+            <div><span class="eyebrow">DESEMPENHO DA CARTEIRA</span><h2>Rentabilidade</h2><div class="performance-value-row"><strong id="performance-value">R$ 0,00</strong><span id="performance-percent" class="performance-percent">0,00%</span></div><small id="performance-caption">Resultado sobre o valor investido</small></div>
+            <div class="performance-actions"><span class="performance-period-label">PERÍODO</span><div class="period-tabs" id="performance-periods"><button class="active" data-period="1M">1M</button><button data-period="6M">6M</button><button data-period="1A">1A</button><button data-period="ALL">Tudo</button></div></div>
+          </div>
+          <div class="performance-chart-wrap"><svg id="performance-chart" viewBox="0 0 900 230" preserveAspectRatio="none" role="img" aria-label="Gráfico de evolução do patrimônio"><defs><linearGradient id="performance-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#8c7bff" stop-opacity=".48"/><stop offset="100%" stop-color="#8c7bff" stop-opacity="0"/></linearGradient></defs><path id="performance-area" d="" fill="url(#performance-fill)"/><path id="performance-line" d="" fill="none" stroke="#b8adff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle id="performance-point" cx="0" cy="0" r="5" fill="#fff" stroke="#8c7bff" stroke-width="3"/></svg><div id="performance-empty" class="performance-empty">Seu histórico de evolução começará a ser registrado a partir de agora.</div></div>
+          <div class="performance-foot"><span id="performance-start-label">Acompanhamento iniciado hoje</span><span id="performance-end-label">Atualizado agora</span></div>
+        </article>
+        <div class="welcome rico-welcome"><div><span class="eyebrow gold">SEU INVESTIMENTO EM UM SÓ LUGAR</span><h2>Seu patrimônio,<br><b>em evolução.</b></h2><p>Acompanhe sua carteira, rentabilidade e proventos.</p></div><div class="welcome-actions"><span class="market-status"><i></i> Carteira pessoal</span><button class="primary-btn" data-go="portfolio">＋ Investir / adicionar ativo</button></div></div>
+        <div class="quote-strip"><div><span class="eyebrow">MERCADO</span><strong id="quote-status">Cotações ainda não atualizadas</strong><small id="quote-updated">Atualize para buscar os últimos preços disponíveis.</small></div><span class="quote-note">Cotações indicativas · podem ter atraso</span></div>
+        <div class="metric-grid">
+          <article class="metric-card featured"><div class="metric-label">PATRIMÔNIO REGISTRADO <span>◈</span></div><div class="metric-value" id="total-value">R$ 0,00</div><div class="metric-foot">Valor atual dos ativos cadastrados</div></article>
+          <article class="metric-card"><div class="metric-label">TOTAL INVESTIDO</div><div class="metric-value" id="invested-value">R$ 0,00</div><div class="metric-foot">Custo registrado da carteira</div></article>
+          <article class="metric-card"><div class="metric-label">RESULTADO</div><div class="metric-value" id="profit-value">R$ 0,00</div><div class="metric-foot" id="profit-percent">0,00% sobre o investido</div></article>
+          <article class="metric-card"><div class="metric-label">DIVIDENDOS RECEBIDOS</div><div class="metric-value gold-text" id="dividend-total">R$ 0,00</div><div class="metric-foot">Soma dos proventos registrados</div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-head"><div><span class="eyebrow">ALOCAÇÃO</span><h3>Minha carteira</h3></div><button class="text-btn" data-go="portfolio">Ver ativos →</button></div><div id="allocation-list" class="allocation-list"><div class="empty">Adicione seu primeiro ativo para visualizar a carteira.</div></div></article>
+          <article class="panel"><div class="panel-head"><div><span class="eyebrow">ATIVIDADE</span><h3>Últimas movimentações</h3></div><button class="text-btn" data-go="history">Ver tudo →</button></div><div id="recent-list" class="recent-list"><div class="empty">Suas movimentações aparecerão aqui.</div></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">SEUS PAPÉIS</span><h3>Ativos da carteira</h3></div><button class="text-btn" data-go="portfolio">Gerenciar →</button></div><div id="dashboard-assets" class="dashboard-assets"><div class="empty">Adicione ativos para acompanhar os preços.</div></div></article>
+        <article class="panel quick-panel"><div><span class="eyebrow">COMECE POR AQUI</span><h3>Gerencie sua jornada</h3><p>Cadastre ativos, registre proventos ou planeje sua próxima meta.</p></div><div class="quick-actions"><button class="primary-btn" data-go="portfolio">＋ Adicionar ativo</button><button class="secondary-btn" data-go="dividends">＋ Registrar dividendo</button><button class="secondary-btn" data-go="goals">◎ Criar meta</button></div></article>
+        <p class="disclaimer">Este aplicativo é um organizador pessoal. Não executa ordens, não movimenta dinheiro e não substitui os registros oficiais da corretora.</p>
+      </section>
+
+      <section class="page" id="page-portfolio">
+        <div class="section-intro"><div><span class="eyebrow">SEUS INVESTIMENTOS</span><h2>Carteira de ativos</h2><p>Cadastre, edite e acompanhe seus ativos.</p></div><button class="primary-btn" id="add-asset-btn">＋ Novo ativo</button></div>
+        <div class="toolbar"><input id="asset-search" placeholder="Buscar por ticker ou nome..."><span id="asset-count" class="muted">0 ativos</span></div>
+        <div class="table-wrap"><table><thead><tr><th>ATIVO</th><th>QUANTIDADE</th><th>PREÇO ATUAL</th><th>PREÇO MÉDIO</th><th>VALOR ATUAL</th><th>RESULTADO</th><th></th></tr></thead><tbody id="asset-table"></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-dividends">
+        <div class="section-intro"><div><span class="eyebrow">RENDA PASSIVA</span><h2>Dividendos e proventos</h2><p>Registre recebimentos e acompanhe seus rendimentos.</p></div><button class="primary-btn" id="add-dividend-btn">＋ Registrar provento</button></div>
+        <div class="metric-grid compact"><article class="metric-card"><div class="metric-label">TOTAL RECEBIDO</div><div class="metric-value gold-text" id="div-total-page">R$ 0,00</div></article><article class="metric-card"><div class="metric-label">LANÇAMENTOS</div><div class="metric-value" id="div-count">0</div></article></div>
+        <div class="table-wrap"><table><thead><tr><th>DATA</th><th>ATIVO</th><th>TIPO</th><th>VALOR</th><th>OBSERVAÇÃO</th><th></th></tr></thead><tbody id="dividend-table"></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="section-intro"><div><span class="eyebrow">PLANEJAMENTO</span><h2>Minhas metas</h2><p>Defina objetivos e acompanhe seu progresso.</p></div><button class="primary-btn" id="add-goal-btn">＋ Nova meta</button></div>
+        <div class="goal-grid" id="goal-list"></div>
+      </section>
+
+      <section class="page" id="page-simulator">
+        <div class="section-intro"><div><span class="eyebrow">LABORATÓRIO FINANCEIRO</span><h2>Simulador</h2><p>Teste cenários sem alterar sua carteira real.</p></div><span class="mode-pill">⚗ MODO TESTE</span></div>
+        <div class="sim-layout"><article class="panel sim-form"><h3>Parâmetros da simulação</h3><label>Aporte inicial (R$)<input type="number" id="sim-initial" min="0" value="1000"></label><label>Aporte mensal (R$)<input type="number" id="sim-monthly" min="0" value="300"></label><label>Rentabilidade anual estimada (%)<input type="number" id="sim-rate" step="0.1" value="8"></label><label>Prazo (anos)<input type="number" id="sim-years" min="1" max="60" value="10"></label><button class="primary-btn full" id="run-sim">Calcular cenário</button></article><article class="panel sim-result"><span class="eyebrow">RESULTADO ESTIMADO</span><div class="sim-total" id="sim-total">R$ 0,00</div><div class="sim-stats"><div><small>Total aportado</small><strong id="sim-contributed">R$ 0,00</strong></div><div><small>Rendimento estimado</small><strong id="sim-earnings">R$ 0,00</strong></div></div><p class="hint">Simulação hipotética, não é previsão nem garantia de rentabilidade. Não inclui impostos, taxas ou inflação.</p></article></div>
+        <article class="panel dividend-planner">
+          <div class="panel-head"><div><span class="eyebrow">PLANEJADOR DE RENDA</span><h3>Quanto preciso investir para receber em dividendos?</h3><p class="planner-subtitle">Estime a quantidade de cotas/ações necessária usando uma média de proventos por unidade.</p></div><span class="mode-pill">TESTE</span></div>
+          <div class="planner-grid">
+            <label>Renda mensal desejada (R$)<input type="number" id="div-target" min="0" step="0.01" value="500" inputmode="decimal"></label>
+            <label>Dividendo médio mensal por ação/cota (R$)<input type="number" id="div-per-share" min="0" step="0.0001" value="0.10" inputmode="decimal"></label>
+            <label>Preço atual por ação/cota (R$)<input type="number" id="div-share-price" min="0" step="0.01" value="10" inputmode="decimal"></label>
+          </div>
+          <div class="planner-results">
+            <div class="planner-main-result"><small>Quantidade estimada necessária</small><strong id="div-needed-qty">5.000</strong><span id="div-needed-caption">ações/cotas</span></div>
+            <div class="planner-side-result"><small>Patrimônio estimado</small><strong id="div-needed-capital">R$ 50.000,00</strong></div>
+            <div class="planner-side-result"><small>Renda mensal estimada</small><strong id="div-estimated-income">R$ 500,00</strong></div>
+          </div>
+          <p class="hint">Estimativa matemática com proventos médios informados por você. Dividendos variam e não são garantidos; preço, pagamentos e frequência podem mudar. Não é recomendação de compra.</p>
+        </article>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="section-intro"><div><span class="eyebrow">REGISTRO DA CARTEIRA</span><h2>Movimentações</h2><p>Compras, vendas e ajustes registrados no aplicativo.</p></div><button class="primary-btn" id="add-movement-btn">＋ Nova movimentação</button></div>
+        <div class="table-wrap"><table><thead><tr><th>DATA</th><th>TIPO</th><th>ATIVO</th><th>QUANTIDADE</th><th>PREÇO</th><th>TOTAL</th><th></th></tr></thead><tbody id="history-table"></tbody></table></div>
+      </section>
+      <footer>INVESTCONTROL <span>•</span> CONTROLE PESSOAL DE INVESTIMENTOS</footer>
+    </main>
+  </div>
+
+  <dialog id="modal"><form method="dialog" id="modal-form"><div class="modal-head"><div><span class="eyebrow">INVESTCONTROL</span><h3 id="modal-title">Novo registro</h3></div><button class="close-btn" aria-label="Fechar">×</button></div><div id="modal-fields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-modal">Cancelar</button><button type="submit" class="primary-btn" id="save-modal">Salvar registro</button></div></form></dialog>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <script src="script.js"></script>
+</body>
+</html>

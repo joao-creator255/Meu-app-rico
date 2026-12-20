@@ -1,0 +1,22 @@
+INVESTCONTROL — VERSÃO APP v3
+
+O que foi aprimorado:
+- Interface refinada com a identidade azul-noite/roxo e laranja preservada.
+- Layout responsivo com navegação inferior própria para celular.
+- Opção de instalar como aplicativo (PWA), quando hospedado em HTTPS ou localhost.
+- Cache dos arquivos principais para abrir a interface sem conexão após a primeira visita.
+- Ícone e manifesto do aplicativo.
+- Correção do registro de data para usar a data local do dispositivo.
+- Os dados continuam no armazenamento local do navegador e a chave existente foi preservada.
+
+COMO USAR NO ACODE:
+1. Extraia a pasta InvestControl.
+2. Abra index.html no Acode para editar.
+3. Para testar no navegador, use a prévia/servidor do Acode.
+4. Para instalar como app e habilitar o modo offline, publique a pasta em um host HTTPS.
+5. Faça backup pelo botão de exportar antes de trocar de aparelho ou limpar os dados do navegador.
+
+IMPORTANTE:
+- Cotações dependem de internet e disponibilidade da API Brapi. Alguns ativos podem não retornar preço.
+- O cache offline guarda a interface; cotações e chamadas externas continuam precisando de internet.
+- O aplicativo não é afiliado à Rico e não executa operações financeiras.

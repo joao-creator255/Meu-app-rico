@@ -1,0 +1,17 @@
+INVESTCONTROL — APP EDITION v6
+
+NOVIDADES
+- Navegação reorganizada: quatro atalhos principais no celular (Início, Carteira, Renda e Mais).
+- Metas, Simulador e Histórico agrupados em Mais opções.
+- Removida a tela de senha na abertura.
+- Nova arte financeira integrada ao painel inicial.
+- Mantidos os dados locais e os recursos da versão anterior.
+- Cache offline atualizado para incluir a nova arte.
+
+COMO USAR
+1. Extraia a pasta InvestControl.
+2. Abra index.html ou publique a pasta em um serviço HTTPS para instalar como PWA.
+3. Antes de substituir uma versão já utilizada, exporte um backup pelo botão de backup.
+
+OBSERVAÇÃO
+Os dados continuam armazenados localmente no navegador/dispositivo. Remover a senha não apaga os dados existentes. A imagem de destaque é decorativa; cotações dependem do serviço externo configurado.

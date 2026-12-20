@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "InvestControl — Carteira de investimentos",
+  "short_name": "InvestControl",
+  "description": "Acompanhe patrimônio, ativos, rentabilidade, proventos e metas.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080638",
+  "theme_color": "#080638",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

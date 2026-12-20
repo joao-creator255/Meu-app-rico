@@ -1,0 +1,11 @@
+INVESTCONTROL — APP EDITION V5
+
+Novidade principal:
+- O modo Simulador agora inclui um Planejador de Dividendos.
+- Informe a renda mensal desejada, o dividendo médio mensal por ação/cota e o preço unitário.
+- O app calcula a quantidade inteira estimada, o patrimônio necessário e a renda mensal aproximada.
+- Os cálculos são atualizados automaticamente enquanto você digita.
+
+A estimativa usa os valores informados manualmente. Proventos variam e não são garantidos. O resultado não é recomendação de investimento.
+
+Para atualizar: faça backup dos dados no app, extraia este ZIP e substitua os arquivos da versão anterior. Mantenha o mesmo armazenamento local do navegador/dispositivo para preservar os dados.
